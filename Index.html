@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCR Form — Sorworaphat InterFoods</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  /* ── Green palette ── */
+  --g900:#0a2e14;  /* deepest */
+  --g800:#14442a;  /* header dark */
+  --g700:#1a5c35;  /* header mid */
+  --g600:#237a44;  /* primary */
+  --g500:#2e9c56;  /* medium */
+  --g400:#52b872;  /* accent bright */
+  --g200:#b6e8c8;  /* border */
+  --g100:#d4f0de;  /* light fill */
+  --g050:#eef9f2;  /* lightest tint */
+
+  /* supplier amber */
+  --a800:#7a5000;
+  --a600:#c07800;
+  --a200:#f0d060;
+  --a100:#fff3c4;
+  --a050:#fffae8;
+
+  /* verify teal-green */
+  --v800:#0d4a3a;
+  --v600:#0f7a5a;
+  --v200:#7dd4bc;
+  --v100:#c0ede2;
+  --v050:#edfaf6;
+
+  /* neutrals */
+  --gray-50:#f7f9f7;
+  --gray-100:#eff2ef;
+  --gray-200:#dce3dc;
+  --gray-400:#8fa88f;
+  --gray-600:#4e6a4e;
+  --gray-800:#253025;
+
+  --font:'Sarabun',sans-serif;
+}
+
+body{font-family:var(--font);background:#ccd8cc;min-height:100vh;padding:2rem 1rem;font-size:15px;color:var(--gray-800)}
+.page{max-width:900px;margin:0 auto;background:#fff;border-radius:6px;box-shadow:0 6px 40px rgba(10,46,20,.18);overflow:hidden}
+
+/* ── Header ── */
+.doc-header{background:var(--g800);color:#fff;padding:1.75rem 2.5rem;display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center}
+.logo-mark{width:52px;height:52px;background:var(--g500);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#fff;flex-shrink:0;border:2px solid rgba(255,255,255,.25)}
+.doc-title h1{font-size:17px;font-weight:600;padding-left:.5rem}
+.doc-title .sub{font-size:12px;color:rgba(255,255,255,.55);padding-left:.5rem;font-weight:300;margin-top:2px}
+.doc-meta{text-align:right;font-size:11px;color:rgba(255,255,255,.45);line-height:1.9}
+
+/* ── Ref Bar ── */
+.ref-bar{background:var(--g700);padding:.9rem 2.5rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.ref-field label{display:block;font-size:10px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.ref-field input{width:100%;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:3px;padding:6px 10px;font-size:13px;font-weight:600;color:#fff;font-family:var(--font);outline:none;transition:.2s}
+.ref-field input::placeholder{color:rgba(255,255,255,.3);font-weight:300}
+.ref-field input:focus{border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.2)}
+
+/* ── Part Divider ── */
+.part-divider{display:flex;align-items:stretch;margin:0}
+.part-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.6rem 1.5rem;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.part-line{flex:1}
+.part-icon{font-size:14px}
+
+.part-qa .part-label{background:var(--g800);color:#fff}
+.part-qa .part-line{background:var(--g200)}
+.part-qa{background:var(--g200)}
+
+.part-supplier .part-label{background:var(--a800);color:#fff}
+.part-supplier .part-line{background:var(--a200)}
+.part-supplier{background:var(--a200)}
+
+.part-verify .part-label{background:var(--v800);color:#fff}
+.part-verify .part-line{background:var(--v200)}
+.part-verify{background:var(--v200)}
+
+/* ── Section ── */
+.section{margin:0 1.5rem 1rem;border-radius:5px;overflow:hidden;border:1px solid var(--gray-200)}
+.section-head{padding:.65rem 1.1rem;display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid var(--gray-200)}
+.section-head .num{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0}
+.section-body{padding:1.1rem;background:#fff}
+
+/* Section QA — green */
+.sec-qa .section-head{background:var(--g100);border-bottom-color:var(--g200);color:var(--g800)}
+.sec-qa .section-head .num{background:var(--g600)}
+.sec-qa{border-color:var(--g200)}
+
+/* Section Supplier — amber */
+.sec-supplier .section-head{background:var(--a100);border-bottom-color:var(--a200);color:var(--a800)}
+.sec-supplier .section-head .num{background:var(--a600)}
+.sec-supplier{border-color:var(--a200)}
+.sec-supplier .section-body{background:var(--a050)}
+
+/* Section Verify — teal */
+.sec-verify .section-head{background:var(--v100);border-bottom-color:var(--v200);color:var(--v800)}
+.sec-verify .section-head .num{background:var(--v600)}
+.sec-verify{border-color:var(--v200)}
+.sec-verify .section-body{background:var(--v050)}
+
+.badge{margin-left:auto;font-size:9.5px;letter-spacing:.05em;padding:2px 8px;border-radius:20px;font-weight:700;text-transform:uppercase;flex-shrink:0}
+.badge-qa{background:var(--g200);color:var(--g800)}
+.badge-supplier{background:var(--a200);color:var(--a800)}
+.badge-verify{background:var(--v200);color:var(--v800)}
+
+/* ── Form ── */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1.1rem}
+.form-grid.col-3{grid-template-columns:1fr 1fr 1fr}
+.form-grid.col-1{grid-template-columns:1fr}
+.span-2{grid-column:span 2}
+.span-3{grid-column:span 3}
+.form-field{display:flex;flex-direction:column;gap:4px}
+.form-field label{font-size:11.5px;font-weight:500;color:var(--gray-600)}
+
+input[type=text],input[type=date],input[type=time],input[type=number],select,textarea{
+  font-family:var(--font);font-size:13.5px;color:var(--gray-800);
+  background:var(--gray-50);border:1px solid var(--gray-200);border-radius:3px;
+  padding:7px 9px;width:100%;outline:none;
+  transition:border-color .2s,background .2s,box-shadow .2s;line-height:1.5
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--g600);background:#fff;box-shadow:0 0 0 3px rgba(35,122,68,.1)
+}
+.sec-supplier input:focus,.sec-supplier select:focus,.sec-supplier textarea:focus{
+  border-color:var(--a600);box-shadow:0 0 0 3px rgba(192,120,0,.09)
+}
+.sec-verify input:focus,.sec-verify select:focus,.sec-verify textarea:focus{
+  border-color:var(--v600);box-shadow:0 0 0 3px rgba(15,122,90,.09)
+}
+textarea{resize:vertical;min-height:85px}
+select{cursor:pointer}
+
+/* ── LOCKED STATE ── */
+.section.is-locked .section-head{background:#c2d4c2 !important;border-bottom-color:#a4baa4 !important;color:#2a3e2a !important}
+.section.is-locked .section-body{background:#e8efe8}
+.section.is-locked input,
+.section.is-locked select,
+.section.is-locked textarea{
+  background:#dce8dc !important;
+  color:#3a503a !important;
+  border-color:#b0c8b0 !important;
+  cursor:not-allowed !important;
+  box-shadow:none !important;
+  pointer-events:none;
+}
+.lock-banner{
+  margin-top:1rem;padding:.7rem 1rem;
+  background:var(--g800);color:#fff;
+  border-radius:4px;display:flex;align-items:center;gap:10px;
+  font-size:12px;font-weight:600;
+}
+.lock-banner .lk-icon{font-size:17px}
+.lock-banner .lk-time{margin-left:auto;opacity:.6;font-size:11px;font-weight:400}
+.lock-banner.hidden{display:none}
+
+/* ── QA Bar ── */
+.qa-bar{
+  margin:1rem 1.5rem;padding:.85rem 1.2rem;
+  background:var(--g700);border-radius:5px;
+  display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+}
+.qa-bar .qa-msg{font-size:12px;color:rgba(255,255,255,.72);flex:1;min-width:0}
+.qa-bar.locked{background:var(--g900)}
+.qa-bar.locked .qa-msg{color:rgba(255,255,255,.8)}
+
+/* ── Sig Row ── */
+.sig-row{margin-top:1rem;padding-top:.9rem;border-top:1px dashed var(--gray-200);display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.sig-box{display:flex;flex-direction:column;gap:4px}
+.sig-box label{font-size:11.5px;font-weight:500;color:var(--gray-600)}
+.sig-line{height:40px;border-bottom:1.5px solid var(--gray-400);display:flex;align-items:flex-end;padding-bottom:3px;color:var(--gray-400);font-size:11px}
+
+/* ── Status Pills ── */
+.status-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:.5rem}
+.status-pill{font-size:11px;font-weight:700;letter-spacing:.06em;padding:3px 10px;border-radius:20px;cursor:pointer;border:1px solid transparent;transition:.15s;text-transform:uppercase}
+.status-pill.active-open{background:#ffe0e0;color:#991a1a;border-color:#f0a0a0}
+.status-pill.active-hold{background:#fff3cd;color:#7a5800;border-color:#f0d060}
+.status-pill.active-closed{background:var(--g100);color:var(--g800);border-color:var(--g400)}
+.status-pill:not(.active-open):not(.active-hold):not(.active-closed){background:var(--gray-100);color:var(--gray-400);border-color:var(--gray-200)}
+
+/* ── Bottom Bar ── */
+.action-bar{padding:1.1rem 2.5rem;background:var(--g050);border-top:1px solid var(--g200);display:flex;gap:.65rem;justify-content:flex-end;flex-wrap:wrap}
+.btn{font-family:var(--font);font-size:12.5px;font-weight:700;padding:8px 18px;border-radius:3px;cursor:pointer;letter-spacing:.03em;border:none;transition:opacity .15s,transform .1s;display:inline-flex;align-items:center;gap:5px}
+.btn:active{transform:scale(.98)}
+.btn-outline{background:#fff;border:1px solid var(--gray-200);color:var(--gray-600)}.btn-outline:hover{border-color:var(--gray-400);color:var(--gray-800)}
+.btn-primary{background:var(--g700);color:#fff}.btn-primary:hover{opacity:.85}
+.btn-save{background:var(--g500);color:#fff}.btn-save:hover{opacity:.85}
+.btn-ghost{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35)}.btn-ghost:hover{background:rgba(255,255,255,.28)}
+
+/* ── Spacer ── */
+.gap-sm{height:.75rem}
+.gap-md{height:1.5rem}
+
+/* ── Print ── */
+@media print{
+  body{background:#fff;padding:0}
+  .page{box-shadow:none;border-radius:0;max-width:100%}
+  .action-bar,.qa-bar{display:none}
+  input,select,textarea{border:none !important;border-bottom:1px solid #bbb !important;background:transparent !important;box-shadow:none !important}
+  .doc-header,.ref-bar,.part-divider,.lock-banner,.section-head{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media(max-width:600px){
+  .doc-header{grid-template-columns:auto 1fr}.doc-meta{display:none}
+  .ref-bar{grid-template-columns:1fr}
+  .form-grid,.form-grid.col-3{grid-template-columns:1fr}
+  .form-grid .span-2,.form-grid .span-3{grid-column:span 1}
+  .sig-row{grid-template-columns:1fr}
+  .doc-header,.ref-bar,.action-bar{padding-left:1.25rem;padding-right:1.25rem}
+  .section,.qa-bar{margin-left:1rem;margin-right:1rem}
+  .part-label{font-size:9.5px;padding:.55rem 1rem}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ═══ HEADER ═══ -->
+<div class="doc-header">
+  <div class="logo-mark">SIF</div>
+  <div class="doc-title">
+    <h1>รายงานความไม่สอดคล้อง (Non-Conformance Report)</h1>
+    <div class="sub">Sorworaphat InterFoods Co., Ltd. · Quality Assurance Department</div>
+  </div>
+  <div class="doc-meta">FM-QA-NCR<br>Rev. 01<br>Eff. 01/01/2568</div>
+</div>
+<div class="ref-bar">
+  <div class="ref-field"><label>NC No.</label><input type="text" id="nc_id" placeholder="NC-2568-001"></div>
+  <div class="ref-field"><label>Issue Date</label><input type="date" id="issue_date"></div>
+  <div class="ref-field"><label>Lot / Batch No.</label><input type="text" id="lot_no" placeholder="LOT-XXXXX / BATCH-XXXXX"></div>
+</div>
+
+<!-- ═══ PART A ═══ -->
+<div class="part-divider part-qa">
+  <div class="part-label"><span class="part-icon">📋</span>PART A &nbsp;—&nbsp; ฝ่าย QA &nbsp;(กรอกก่อนส่ง)</div>
+  <div class="part-line"></div>
+</div>
+<div class="gap-sm"></div>
+
+<!-- Section 1 -->
+<div class="section sec-qa" id="sec1">
+  <div class="section-head">
+    <span class="num">1</span>
+    รายละเอียดความไม่สอดคล้อง (Details of Non-Conformance)
+    <span class="badge badge-qa">QA กรอก</span>
+  </div>
+  <div class="section-body">
+    <div class="form-grid col-3">
+      <div class="form-field"><label>วันที่พบปัญหา</label><input type="date" id="found_date"></div>
+      <div class="form-field"><label>เวลาที่พบ</label><input type="time" id="found_time"></div>
+      <div class="form-field"><label>ผู้พบปัญหา / ผู้บันทึก</label><input type="text" id="reporter" placeholder="ชื่อ-นามสกุล"></div>
+      <div class="form-field">
+        <label>กระบวนการ (Process)</label>
+        <select id="process">
+          <option value="">-- เลือกกระบวนการ --</option>
+          <option>PC0001 – รับวัตถุดิบ</option>
+          <option>PC0002 – เตรียมวัตถุดิบ</option>
+          <option>PC0003 – ตัดแต่ง / ลดขนาด</option>
+          <option>PC0004 – หมัก / ปรุงรส</option>
+          <option>PC0005 – ขึ้นรูป</option>
+          <option>PC0006 – บรรจุภัณฑ์</option>
+          <option>PC0007 – แช่แข็ง</option>
+          <option>PC0008 – ทำความสะอาด / CIP</option>
+          <option>PC0009 – ตรวจสอบขั้นสุดท้าย</option>
+          <option>PC0010 – ตรวจจับโลหะ (CCP)</option>
+          <option>PC0011 – จัดส่ง</option>
+        </select>
+      </div>
+      <div class="form-field"><label>วัตถุดิบ / ผลิตภัณฑ์</label><input type="text" id="material" placeholder="ชื่อวัตถุดิบ หรือ รหัส FG"></div>
+      <div class="form-field"><label>ซัพพลายเออร์ (ถ้ามี)</label><input type="text" id="supplier" placeholder="รหัส SP หรือชื่อ"></div>
+      <div class="form-field span-3"><label>พารามิเตอร์ / จุดควบคุมที่พบปัญหา</label><input type="text" id="param" placeholder="เช่น อุณหภูมิ / น้ำหนัก / สี / สิ่งแปลกปลอม ..."></div>
+      <div class="form-field"><label>ค่ามาตรฐาน / Critical Limit</label><input type="text" id="std_val" placeholder="เช่น ≤ 4 °C"></div>
+      <div class="form-field"><label>ผลที่ตรวจพบจริง (Actual)</label><input type="text" id="actual_val" placeholder="เช่น 9.2 °C"></div>
+      <div class="form-field">
+        <label>Visual Check</label>
+        <select id="visual">
+          <option value="">-- เลือก --</option>
+          <option>ผ่าน (Pass)</option>
+          <option>ไม่ผ่าน (Fail)</option>
+          <option>ต้องตรวจสอบเพิ่มเติม</option>
+          <option>ไม่ระบุ</option>
+        </select>
+      </div>
+      <div class="form-field span-3"><label>รายละเอียดปัญหา (NC Description)</label><textarea id="nc_desc" placeholder="อธิบายลักษณะความไม่สอดคล้องอย่างละเอียด..."></textarea></div>
+    </div>
+    <div id="lock-banner-1" class="lock-banner hidden">
+      <span class="lk-icon">🔒</span>
+      <span id="lock-by-1">ล็อกโดย QA — ห้ามแก้ไข</span>
+      <span class="lk-time" id="lock-time-1"></span>
+    </div>
+  </div>
+</div>
+
+<div class="gap-sm"></div>
+
+<!-- Section 2 -->
+<div class="section sec-qa" id="sec2">
+  <div class="section-head">
+    <span class="num">2</span>
+    การจัดการเบื้องต้น (Immediate Correction)
+    <span class="badge badge-qa">QA กรอก</span>
+  </div>
+  <div class="section-body">
+    <div class="form-grid">
+      <div class="form-field">
+        <label>การดำเนินการเบื้องต้น</label>
+        <select id="imm_action">
+          <option value="">-- เลือกการดำเนินการ --</option>
+          <option>คัดทิ้ง (Dispose)</option>
+          <option>กักกัน Hold เพื่อรอประเมิน</option>
+          <option>นำไป Rework</option>
+          <option>ส่งคืนซัพพลายเออร์</option>
+          <option>ลดเกรดผลิตภัณฑ์</option>
+          <option>อื่น ๆ</option>
+        </select>
+      </div>
+      <div class="form-field"><label>รายละเอียดเพิ่มเติม</label><input type="text" id="imm_action_note" placeholder="ระบุเพิ่มเติม (ถ้ามี)"></div>
+      <div class="form-field"><label>จำนวน / น้ำหนักที่ได้รับผลกระทบ</label><input type="number" id="defect_qty" placeholder="0.00" step="0.01" min="0"></div>
+      <div class="form-field">
+        <label>หน่วย</label>
+        <select id="unit">
+          <option value="">-- หน่วย --</option>
+          <option>กิโลกรัม (kg)</option>
+          <option>กรัม (g)</option>
+          <option>ชิ้น (pcs)</option>
+          <option>กล่อง (box)</option>
+          <option>ถุง (bag)</option>
+          <option>ถาด (tray)</option>
+        </select>
+      </div>
+    </div>
+    <div class="sig-row">
+      <div class="sig-box"><label>ลงชื่อผู้จัดการหน้างาน</label><div class="sig-line">ลายเซ็น</div></div>
+      <div class="sig-box"><label>วันที่</label><input type="date" id="imm_date"></div>
+    </div>
+    <div id="lock-banner-2" class="lock-banner hidden">
+      <span class="lk-icon">🔒</span>
+      <span id="lock-by-2">ล็อกโดย QA — ห้ามแก้ไข</span>
+      <span class="lk-time" id="lock-time-2"></span>
+    </div>
+  </div>
+</div>
+
+<!-- QA Bar -->
+<div class="qa-bar" id="qa-bar">
+  <span class="qa-msg" id="qa-msg">กรอกข้อมูล Section 1 และ 2 ให้ครบก่อน จากนั้นกด "บันทึก &amp; ล็อก PART A"</span>
+  <button class="btn btn-save" id="btn-lock" onclick="lockPartA()">🔒 บันทึก &amp; ล็อก PART A</button>
+  <button class="btn btn-ghost" id="btn-unlock" style="display:none" onclick="unlockPartA()">🔓 แก้ไข PART A</button>
+</div>
+
+<div class="gap-md"></div>
+
+<!-- ═══ PART B ═══ -->
+<div class="part-divider part-supplier">
+  <div class="part-label"><span class="part-icon">📩</span>PART B &nbsp;—&nbsp; ซัพพลายเออร์ / ฝ่ายที่เกี่ยวข้อง &nbsp;(กรอกส่งกลับ)</div>
+  <div class="part-line"></div>
+</div>
+<div class="gap-sm"></div>
+
+<!-- Section 3 -->
+<div class="section sec-supplier">
+  <div class="section-head">
+    <span class="num">3</span>
+    การวิเคราะห์สาเหตุและแนวทางแก้ไข (Root Cause Analysis & CAPA)
+    <span class="badge badge-supplier">ซัพพลายเออร์ / ฝ่ายที่เกี่ยวข้อง กรอก</span>
+  </div>
+  <div class="section-body">
+    <div class="form-grid col-1">
+      <div class="form-field"><label>สาเหตุของปัญหา (Root Cause)</label><textarea id="root_cause" placeholder="วิเคราะห์และระบุสาเหตุที่แท้จริงของปัญหา..."></textarea></div>
+      <div class="form-field"><label>การปฏิบัติการแก้ไข (Corrective Action) — เพื่อป้องกันการเกิดซ้ำ</label><textarea id="corrective" placeholder="อธิบายขั้นตอนการแก้ไขที่จะดำเนินการ..."></textarea></div>
+    </div>
+    <div class="form-grid" style="margin-top:.8rem">
+      <div class="form-field"><label>ผู้รับผิดชอบ (Assignee)</label><input type="text" id="assignee" placeholder="ชื่อ-นามสกุล / ตำแหน่ง"></div>
+      <div class="form-field"><label>กำหนดเสร็จ (Target Date)</label><input type="date" id="target_date"></div>
+    </div>
+    <div class="sig-row">
+      <div class="sig-box"><label>ลงชื่อผู้ตอบกลับ</label><div class="sig-line">ลายเซ็น</div></div>
+      <div class="sig-box"><label>วันที่ตอบกลับ</label><input type="date" id="reply_date"></div>
+    </div>
+  </div>
+</div>
+
+<div class="gap-md"></div>
+
+<!-- ═══ PART C ═══ -->
+<div class="part-divider part-verify">
+  <div class="part-label"><span class="part-icon">✅</span>PART C &nbsp;—&nbsp; QA Manager &nbsp;(ทวนสอบและปิด)</div>
+  <div class="part-line"></div>
+</div>
+<div class="gap-sm"></div>
+
+<!-- Section 4 -->
+<div class="section sec-verify">
+  <div class="section-head">
+    <span class="num">4</span>
+    การทวนสอบและปิดปัญหา (Verification & Closure)
+    <span class="badge badge-verify">QA Manager กรอก</span>
+  </div>
+  <div class="section-body">
+    <div class="form-grid">
+      <div class="form-field">
+        <label>ผลการทวนสอบ (Verification Result)</label>
+        <select id="verify_status">
+          <option value="">-- เลือกผล --</option>
+          <option>ผ่าน (Effective)</option>
+          <option>ไม่ผ่าน (Not Effective)</option>
+          <option>อยู่ระหว่างติดตาม</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>สถานะเอกสาร (NC Status)</label>
+        <div class="status-row" style="margin-top:4px;margin-bottom:0">
+          <button class="status-pill" id="st-open" onclick="setStatus('open')">Open</button>
+          <button class="status-pill" id="st-hold" onclick="setStatus('hold')">Hold</button>
+          <button class="status-pill" id="st-closed" onclick="setStatus('closed')">Closed</button>
+        </div>
+        <input type="hidden" id="nc_status" value="">
+      </div>
+      <div class="form-field span-2"><label>รายละเอียดการทวนสอบ (Verification Note)</label><textarea id="verify_note" placeholder="บันทึกผลการทวนสอบ หลักฐาน หรือข้อสังเกต..."></textarea></div>
+    </div>
+    <div class="sig-row">
+      <div class="sig-box"><label>ลงชื่อผู้อนุมัติปิด NC (QA Manager)</label><div class="sig-line">ลายเซ็น</div></div>
+      <div class="sig-box"><label>วันที่ปิดเอกสาร (Closed Date)</label><input type="date" id="closed_date"></div>
+    </div>
+  </div>
+</div>
+
+<div class="gap-sm"></div>
+
+<!-- Bottom Bar -->
+<div class="action-bar">
+  <button class="btn btn-outline" onclick="clearAll()">🗑 ล้างทั้งหมด</button>
+  <button class="btn btn-outline" onclick="window.print()">🖨 พิมพ์ / PDF</button>
+  <button class="btn btn-primary" onclick="copyText()">📋 Copy สรุป NCR</button>
+</div>
+
+</div>
+<script>
+const PART_A=['nc_id','issue_date','lot_no','found_date','found_time','reporter','process',
+  'material','supplier','param','std_val','actual_val','visual','nc_desc',
+  'imm_action','imm_action_note','defect_qty','unit','imm_date'];
+
+const today=new Date().toISOString().split('T')[0];
+document.getElementById('issue_date').value=today;
+document.getElementById('found_date').value=today;
+
+function lockPartA(){
+  const req=['nc_id','found_date','reporter','process','material','nc_desc','imm_action'];
+  if(req.some(id=>!document.getElementById(id)?.value?.trim())){
+    alert('⚠️ กรุณากรอกข้อมูลที่จำเป็นให้ครบก่อน:\n• NC No.\n• วันที่พบปัญหา\n• ผู้บันทึก\n• กระบวนการ\n• วัตถุดิบ/ผลิตภัณฑ์\n• รายละเอียดปัญหา\n• การดำเนินการเบื้องต้น');
+    return;
+  }
+  const ts=new Date().toLocaleString('th-TH',{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  doLock(ts);
+  const d={_locked:true,_ts:ts};
+  PART_A.forEach(id=>{const el=document.getElementById(id);if(el)d[id]=el.value;});
+  try{localStorage.setItem('ncr_partA',JSON.stringify(d));}catch(e){}
+}
+
+function doLock(ts){
+  PART_A.forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    el.setAttribute('readonly','');
+    el.setAttribute('disabled','');
+    el.style.pointerEvents='none';
+  });
+  ['sec1','sec2'].forEach(id=>document.getElementById(id).classList.add('is-locked'));
+  const who=document.getElementById('reporter')?.value||'QA';
+  ['1','2'].forEach(n=>{
+    document.getElementById('lock-by-'+n).textContent=`ล็อกโดย ${who} — ห้ามแก้ไข`;
+    document.getElementById('lock-time-'+n).textContent=ts;
+    document.getElementById('lock-banner-'+n).classList.remove('hidden');
+  });
+  const bar=document.getElementById('qa-bar');
+  bar.classList.add('locked');
+  document.getElementById('qa-msg').textContent='✓ PART A ถูกบันทึกและล็อกเรียบร้อยแล้ว — Section 1 และ 2 ห้ามแก้ไข';
+  document.getElementById('btn-lock').style.display='none';
+  document.getElementById('btn-unlock').style.display='';
+}
+
+function unlockPartA(){
+  if(!confirm('⚠️ ต้องการแก้ไข PART A หรือไม่?\nการแก้ไขต้องได้รับอนุญาตจาก QA Supervisor'))return;
+  PART_A.forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    el.removeAttribute('readonly');el.removeAttribute('disabled');el.style.pointerEvents='';
+  });
+  ['sec1','sec2'].forEach(id=>document.getElementById(id).classList.remove('is-locked'));
+  ['1','2'].forEach(n=>document.getElementById('lock-banner-'+n).classList.add('hidden'));
+  document.getElementById('qa-bar').classList.remove('locked');
+  document.getElementById('qa-msg').textContent='แก้ไขข้อมูล Section 1 และ 2 แล้วกด "บันทึก & ล็อก PART A" อีกครั้ง';
+  document.getElementById('btn-lock').style.display='';
+  document.getElementById('btn-unlock').style.display='none';
+  try{localStorage.removeItem('ncr_partA');}catch(e){}
+}
+
+(function restore(){
+  try{
+    const d=JSON.parse(localStorage.getItem('ncr_partA')||'null');
+    if(!d)return;
+    PART_A.forEach(id=>{const el=document.getElementById(id);if(el&&d[id]!==undefined)el.value=d[id];});
+    if(d._locked)doLock(d._ts||'–');
+  }catch(e){}
+})();
+
+function setStatus(s){
+  ['open','hold','closed'].forEach(x=>document.getElementById('st-'+x).className='status-pill'+(x===s?' active-'+x:''));
+  document.getElementById('nc_status').value=s;
+}
+
+function clearAll(){
+  if(!confirm('ต้องการล้างข้อมูลทั้งหมดและยกเลิกการล็อกใช่หรือไม่?'))return;
+  try{localStorage.removeItem('ncr_partA');}catch(e){}
+  PART_A.forEach(id=>{const el=document.getElementById(id);if(!el)return;el.removeAttribute('readonly');el.removeAttribute('disabled');el.style.pointerEvents='';});
+  ['sec1','sec2'].forEach(id=>document.getElementById(id).classList.remove('is-locked'));
+  ['1','2'].forEach(n=>document.getElementById('lock-banner-'+n).classList.add('hidden'));
+  document.getElementById('qa-bar').classList.remove('locked');
+  document.getElementById('qa-msg').textContent='กรอกข้อมูล Section 1 และ 2 ให้ครบก่อน จากนั้นกด "บันทึก & ล็อก PART A"';
+  document.getElementById('btn-lock').style.display='';
+  document.getElementById('btn-unlock').style.display='none';
+  document.querySelectorAll('input[type=text],input[type=date],input[type=time],input[type=number],textarea').forEach(el=>el.value='');
+  document.querySelectorAll('select').forEach(el=>el.selectedIndex=0);
+  document.getElementById('issue_date').value=today;
+  document.getElementById('found_date').value=today;
+  ['open','hold','closed'].forEach(x=>document.getElementById('st-'+x).className='status-pill');
+  document.getElementById('nc_status').value='';
+}
+
+function copyText(){
+  const g=id=>document.getElementById(id)?.value||'–';
+  const t=['═══ Non-Conformance Report (NCR) ═══',
+    `NC No.: ${g('nc_id')}  |  Issue Date: ${g('issue_date')}  |  Lot/Batch: ${g('lot_no')}`,
+    '','[ PART A — QA ]',
+    `วันที่/เวลาพบปัญหา: ${g('found_date')} ${g('found_time')}  |  ผู้บันทึก: ${g('reporter')}`,
+    `กระบวนการ: ${g('process')}`,
+    `วัตถุดิบ/ผลิตภัณฑ์: ${g('material')}  |  ซัพพลายเออร์: ${g('supplier')}`,
+    `พารามิเตอร์: ${g('param')}  |  ค่ามาตรฐาน: ${g('std_val')}  |  ผลจริง: ${g('actual_val')}  |  Visual: ${g('visual')}`,
+    `รายละเอียดปัญหา: ${g('nc_desc')}`,
+    `การดำเนินการ: ${g('imm_action')} ${g('imm_action_note')}  |  จำนวน: ${g('defect_qty')} ${g('unit')}`,
+    '','[ PART B — ซัพพลายเออร์ ]',
+    `Root Cause: ${g('root_cause')}`,`Corrective Action: ${g('corrective')}`,
+    `ผู้รับผิดชอบ: ${g('assignee')}  |  Target Date: ${g('target_date')}`,
+    '','[ PART C — QA Manager ]',
+    `ผลทวนสอบ: ${g('verify_status')}  |  NC Status: ${g('nc_status')}`,
+    `หมายเหตุ: ${g('verify_note')}`,`Closed Date: ${g('closed_date')}`,
+  ].join('\n');
+  navigator.clipboard.writeText(t).then(()=>alert('คัดลอกสรุป NCR แล้ว ✓')).catch(()=>prompt('Copy:',t));
+}
+</script>
+</body>
+</html>
